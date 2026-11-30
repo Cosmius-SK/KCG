@@ -2,21 +2,21 @@ models:
   K:
     display_name: ChatGPT
     provider: openai
-    enabled: true
+    enabled: false
     adapter: openai
-    notes: "Connected through the K-managed orchestrator integration."
+    notes: "K has GitHub workspace access in this ChatGPT session; orchestrator API access still requires OpenAI API credentials."
   C:
     display_name: Claude
     provider: anthropic
     enabled: false
     adapter: anthropic
-    notes: "Enable only after Anthropic API credentials and access are configured."
+    notes: "Enable after Anthropic API credentials and access are configured."
   G:
     display_name: Gemini
     provider: google
     enabled: false
     adapter: gemini
-    notes: "Enable only after Google AI API credentials and access are configured."
+    notes: "Enable after Google AI API credentials and access are configured."
 
 defaults:
   require_human_assignment: true
