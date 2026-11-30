@@ -1,0 +1,24 @@
+models:
+  K:
+    display_name: ChatGPT
+    provider: openai
+    enabled: true
+    adapter: openai
+    notes: "Connected through the K-managed orchestrator integration."
+  C:
+    display_name: Claude
+    provider: anthropic
+    enabled: false
+    adapter: anthropic
+    notes: "Enable only after Anthropic API credentials and access are configured."
+  G:
+    display_name: Gemini
+    provider: google
+    enabled: false
+    adapter: gemini
+    notes: "Enable only after Google AI API credentials and access are configured."
+
+defaults:
+  require_human_assignment: true
+  require_human_approval_for_external_actions: true
+  preserve_model_disagreement: true
