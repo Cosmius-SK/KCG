@@ -1,0 +1,26 @@
+version: 1
+governance:
+  mission_owner: SK
+  assignment_mode: human_directed
+  models_may_reassign_roles: false
+  models_may_expand_scope: false
+  models_may_approve_external_actions: false
+  require_human_approval_for:
+    - production_deployment
+    - external_communications
+    - purchases_or_paid_api_changes
+    - permission_or_access_changes
+    - destructive_operations
+
+collaboration:
+  independent_first_pass: true
+  peer_review_required_when_assigned: true
+  preserve_dissent: true
+  require_evidence_for_verified_claims: true
+  avoid_repeating_full_context: true
+
+security:
+  secrets_in_repository: false
+  redact_credentials_from_logs: true
+  store_provider_keys_in_secret_manager: true
+  log_provider_and_model_metadata: true
