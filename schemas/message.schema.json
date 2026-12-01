@@ -32,6 +32,27 @@
     "in_reply_to": { "type": ["string", "null"] },
     "input_commit": { "type": ["string", "null"] },
     "body": { "type": "string" },
+    "verdict": {
+      "enum": ["approve", "changes", "reject"],
+      "description": "Required for review messages only."
+    },
+    "findings": {
+      "type": "array",
+      "description": "Structured review findings; use an empty array when no findings exist.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "severity", "summary", "evidence", "recommendation"],
+        "properties": {
+          "finding_id": { "type": "string" },
+          "severity": { "enum": ["critical", "high", "medium", "low", "informational"] },
+          "summary": { "type": "string" },
+          "evidence": { "type": "string" },
+          "recommendation": { "type": "string" },
+          "path": { "type": ["string", "null"] }
+        }
+      }
+    },
     "artifacts": {
       "type": "array",
       "items": {
@@ -45,5 +66,14 @@
       }
     },
     "metadata": { "type": "object" }
-  }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "message_type": { "const": "review" } }, "required": ["message_type"] },
+      "then": { "required": ["verdict", "findings"] },
+      "else": {
+        "not": { "anyOf": [{ "required": ["verdict"] }, { "required": ["findings"] }] }
+      }
+    }
+  ]
 }
