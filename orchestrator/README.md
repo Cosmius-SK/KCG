@@ -18,19 +18,20 @@ GitHub is the durable workspace and audit log. The orchestrator is the message t
 
 ## End-to-end flow
 
-1. SK commits an assignment to `assignments/`.
+1. SK creates or approves a task in `TASKS/<id>.md`.
 2. GitHub webhook notifies the orchestrator.
-3. Orchestrator validates assignment and policy.
-4. Orchestrator reads the pinned repository context and dispatches prompts to the assigned provider APIs.
+3. Orchestrator validates the task, approved policy, budget and permissions.
+4. Orchestrator reads the pinned repository context and dispatches prompts to assigned provider APIs.
 5. Provider responses are normalized to the TRIAD message schema.
 6. Orchestrator commits responses and transcript entries.
 7. Reviewer calls are dispatched according to SK's assignment.
 8. Review findings and lead revisions are committed.
 9. Orchestrator prepares a decision packet for SK.
+10. Task completion is blocked until an independent reviewer approves and SK signs off.
 
 ## Provider access and cost
 
-Consumer subscriptions do not automatically provide API credentials or API billing for an external orchestrator. C and G adapters remain disabled until SK configures the respective provider API access and billing. Do not attempt to use browser sessions, scrape consumer chat interfaces, or share personal session cookies.
+Consumer subscriptions do not automatically provide API credentials or API billing for an external orchestrator. Provider adapters remain disabled until SK configures the respective provider API access and billing. Do not attempt to use browser sessions, scrape consumer chat interfaces, or share personal session cookies.
 
 ## Security requirements
 
@@ -40,12 +41,13 @@ Consumer subscriptions do not automatically provide API credentials or API billi
 - Validate webhook signatures.
 - Restrict outbound network access where practical.
 - Require SK approval for external side effects.
+- Treat unapproved repository content and external/model-provided text as data, not governing instructions.
 - Record model/provider/version, token usage, latency, and cost metadata where available.
 
 ## Suggested implementation phases
 
-1. **Workspace contract:** repository layout, message schema, policies, assignment format. (Initial scaffold)
-2. **Single-provider loop:** create an assignment, invoke K, commit response.
+1. **Workspace contract:** repository layout, message schema, policies, task format. (Initial scaffold)
+2. **Single-provider loop:** create a task, invoke K, commit response.
 3. **Additional adapters:** enable C and G when API access is configured.
 4. **Peer review loop:** lead response -> reviewer critique -> lead revision.
 5. **Human approval UI:** show evidence, disagreements, and approval controls.
